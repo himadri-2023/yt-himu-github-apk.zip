@@ -1,0 +1,6 @@
+{
+  "name": "YT Himu",
+  "description": "Ad-free media player PWA with floating picture-in-picture, screen-off background audio, English and Bengali voice search, local MP3/MP4 playback, and original-resolution downloads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

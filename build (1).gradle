@@ -1,0 +1,24 @@
+plugins { id "com.android.application" }
+
+def appUrl = (project.findProperty("appUrl") ?: "").trim()
+if (!(appUrl ==~ /https:\/\/[A-Za-z0-9.\-]+(\/[A-Za-z0-9._\-\/]*)?/)) {
+    throw new GradleException("appUrl must be an https:// link, e.g. https://kinoplay.onrender.com")
+}
+
+android {
+    namespace "com.kinoplay.app"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.kinoplay.app"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "APP_URL", "\"${appUrl}\""
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
